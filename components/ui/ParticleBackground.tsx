@@ -13,7 +13,7 @@ interface Particle {
 }
 
 /**
- * Minimal star-field & neural mesh background.
+ * Minimal star-field & neural mesh background in Sky Blue & Metallic Silver.
  * Particles drift subtly and respond to cursor proximity on fine-pointer devices.
  */
 export default function ParticleBackground() {
@@ -43,10 +43,10 @@ export default function ParticleBackground() {
     const count = isMobile ? 32 : 68;
 
     const palette = [
-      "rgba(137,87,255,",
-      "rgba(101,85,232,",
-      "rgba(57,189,248,",
-      "rgba(245,244,250,",
+      "rgba(56,189,248,",
+      "rgba(125,211,252,",
+      "rgba(203,213,225,",
+      "rgba(248,250,252,",
     ];
 
     const particles: Particle[] = Array.from({ length: count }, () => ({
@@ -81,7 +81,6 @@ export default function ParticleBackground() {
       const height = window.innerHeight;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle star-to-star & cursor-proximity tethers
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
@@ -91,12 +90,11 @@ export default function ParticleBackground() {
 
         if (isFinePointer && !reducedMotion && cDist < 170) {
           const proximity = 1 - cDist / 170;
-          // Gentle attraction toward cursor field
           p.x += cdx * 0.0025 * proximity;
           p.y += cdy * 0.0025 * proximity;
 
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(137, 87, 255, ${0.18 * proximity})`;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.2 * proximity})`;
           ctx.lineWidth = 0.7;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(cursor.x, cursor.y);
@@ -111,7 +109,7 @@ export default function ParticleBackground() {
 
           if (dist < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(150, 125, 255, ${0.055 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(203, 213, 225, ${0.06 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -163,7 +161,7 @@ export default function ParticleBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 opacity-70"
+      className="fixed inset-0 pointer-events-none z-0 opacity-75"
     />
   );
 }

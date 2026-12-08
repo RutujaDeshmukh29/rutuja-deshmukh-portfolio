@@ -19,7 +19,7 @@ interface ExperienceItem {
   location: string;
   type: string;
   icon: typeof Briefcase;
-  color: "violet" | "indigo" | "cyan";
+  color: "sky" | "silver" | "ice";
   responsibilities: string[];
   tech: string[];
   certificate?: string;
@@ -33,7 +33,7 @@ const experience: ExperienceItem[] = [
     location: "Nashik, Maharashtra",
     type: "Internship",
     icon: Briefcase,
-    color: "violet",
+    color: "sky",
     responsibilities: [
       "Developed responsive front-end user interface layouts using HTML, CSS, and Django templates to ensure clean, interactive design.",
       "Designed and structured UI interfaces for an AI-Based Energy Monitoring System and the EcoCart E-commerce website.",
@@ -53,7 +53,7 @@ interface EducationItem {
   score?: string;
   status?: string;
   icon: typeof GraduationCap;
-  color: "violet" | "indigo" | "cyan";
+  color: "sky" | "silver" | "ice";
 }
 
 const education: EducationItem[] = [
@@ -64,7 +64,7 @@ const education: EducationItem[] = [
     location: "Nashik, Maharashtra",
     status: "Pursuing",
     icon: GraduationCap,
-    color: "violet",
+    color: "sky",
   },
   {
     degree: "Diploma – Artificial Intelligence & Machine Learning",
@@ -73,7 +73,7 @@ const education: EducationItem[] = [
     location: "Nashik, Maharashtra",
     score: "89.76%",
     icon: GraduationCap,
-    color: "indigo",
+    color: "silver",
   },
   {
     degree: "Secondary School Certificate (SSC)",
@@ -82,28 +82,28 @@ const education: EducationItem[] = [
     location: "Nashik, Maharashtra",
     score: "92.80%",
     icon: GraduationCap,
-    color: "cyan",
+    color: "ice",
   },
 ];
 
 const colorMap = {
-  violet: {
-    text: "text-[#A98BFF]",
-    border: "border-[#8957FF]/30",
-    bg: "bg-[#8957FF]/12",
-    dot: "bg-[#8957FF] shadow-[0_0_12px_rgba(137,87,255,0.85)]",
+  sky: {
+    text: "text-[#38BDF8]",
+    border: "border-[#38BDF8]/30",
+    bg: "bg-[#38BDF8]/10",
+    dot: "bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.85)]",
   },
-  indigo: {
-    text: "text-[#8E82FF]",
-    border: "border-[#6555E8]/35",
-    bg: "bg-[#6555E8]/12",
-    dot: "bg-[#6555E8] shadow-[0_0_12px_rgba(101,85,232,0.85)]",
+  silver: {
+    text: "text-[#E2E8F0]",
+    border: "border-[#CBD5E1]/30",
+    bg: "bg-[#CBD5E1]/10",
+    dot: "bg-[#E2E8F0] shadow-[0_0_12px_rgba(226,232,240,0.8)]",
   },
-  cyan: {
-    text: "text-[#39BDF8]",
-    border: "border-[#39BDF8]/30",
-    bg: "bg-[#39BDF8]/10",
-    dot: "bg-[#39BDF8] shadow-[0_0_12px_rgba(57,189,248,0.8)]",
+  ice: {
+    text: "text-[#7DD3FC]",
+    border: "border-[#7DD3FC]/30",
+    bg: "bg-[#7DD3FC]/10",
+    dot: "bg-[#7DD3FC] shadow-[0_0_12px_rgba(125,211,252,0.85)]",
   },
 };
 
@@ -112,7 +112,7 @@ export default function Experience() {
     <section id="experience" className="relative py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8957FF]/25 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#CBD5E1]/25 to-transparent pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -139,29 +139,29 @@ export default function Experience() {
               viewport={{ once: true }}
               className="flex items-center gap-3 mb-8"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#8957FF]/15 border border-[#8957FF]/30 flex items-center justify-center">
-                <Briefcase size={16} className="text-[#8957FF]" />
+              <div className="w-9 h-9 rounded-xl bg-[#38BDF8]/12 border border-[#38BDF8]/30 flex items-center justify-center">
+                <Briefcase size={16} className="text-[#38BDF8]" />
               </div>
-              <h3 className="font-display text-lg font-bold text-[#F5F4FA]">
+              <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
                 Work Experience
               </h3>
             </motion.div>
 
             <div className="relative">
-              <div className="absolute left-3.5 top-2 bottom-2 w-px bg-gradient-to-b from-[#8957FF]/55 via-[#6555E8]/25 to-transparent" />
+              <div className="absolute left-3.5 top-2 bottom-2 w-px bg-gradient-to-b from-[#38BDF8]/55 via-[#CBD5E1]/25 to-transparent" />
 
               {experience.map((exp, i) => {
                 const c = colorMap[exp.color];
                 return (
                   <div key={exp.role} className="relative pl-10 pb-8">
                     <div
-                      className={`absolute left-[7px] top-6 w-3.5 h-3.5 rounded-full ${c.dot} ring-4 ring-[#070711]`}
+                      className={`absolute left-[7px] top-6 w-3.5 h-3.5 rounded-full ${c.dot} ring-4 ring-[#050608]`}
                     />
 
                     <TiltCard glowColor={exp.color} delay={i * 0.1} className="p-6 sm:p-7">
                       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                         <div>
-                          <h4 className="font-display text-xl font-bold text-[#F5F4FA] mb-1">
+                          <h4 className="font-display text-xl font-bold text-[#F8FAFC] mb-1">
                             {exp.role}
                           </h4>
                           <p className={`font-body text-base font-medium ${c.text}`}>
@@ -175,12 +175,12 @@ export default function Experience() {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap gap-4 mb-5 text-xs text-[#A5A2B5] font-mono">
+                      <div className="flex flex-wrap gap-4 mb-5 text-xs text-[#94A3B8] font-mono">
                         <span className="flex items-center gap-1.5">
-                          <Calendar size={13} className="text-[#39BDF8]" /> {exp.period}
+                          <Calendar size={13} className="text-[#38BDF8]" /> {exp.period}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <MapPin size={13} className="text-[#8957FF]" /> {exp.location}
+                          <MapPin size={13} className="text-[#CBD5E1]" /> {exp.location}
                         </span>
                       </div>
 
@@ -191,14 +191,14 @@ export default function Experience() {
                               size={15}
                               className={`${c.text} mt-0.5 flex-shrink-0`}
                             />
-                            <span className="font-body text-sm text-[#A5A2B5] leading-relaxed">
+                            <span className="font-body text-sm text-[#94A3B8] leading-relaxed">
                               {r}
                             </span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[rgba(150,125,255,0.14)]">
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[rgba(203,213,225,0.14)]">
                         <div className="flex flex-wrap gap-1.5">
                           {exp.tech.map((t) => (
                             <span
@@ -214,7 +214,7 @@ export default function Experience() {
                             href={exp.certificate}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#39BDF8] hover:underline"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#38BDF8] hover:underline"
                           >
                             <Award size={14} />
                             View Credential →
@@ -236,39 +236,39 @@ export default function Experience() {
               viewport={{ once: true }}
               className="flex items-center gap-3 mb-8"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#39BDF8]/12 border border-[#39BDF8]/30 flex items-center justify-center">
-                <GraduationCap size={16} className="text-[#39BDF8]" />
+              <div className="w-9 h-9 rounded-xl bg-[#CBD5E1]/10 border border-[#CBD5E1]/25 flex items-center justify-center">
+                <GraduationCap size={16} className="text-[#E2E8F0]" />
               </div>
-              <h3 className="font-display text-lg font-bold text-[#F5F4FA]">
+              <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
                 Education
               </h3>
             </motion.div>
 
             <div className="relative">
-              <div className="absolute left-3.5 top-2 bottom-2 w-px bg-gradient-to-b from-[#8957FF]/55 via-[#39BDF8]/30 to-transparent" />
+              <div className="absolute left-3.5 top-2 bottom-2 w-px bg-gradient-to-b from-[#38BDF8]/55 via-[#CBD5E1]/30 to-transparent" />
 
               {education.map((edu, i) => {
                 const c = colorMap[edu.color];
                 return (
                   <div key={edu.degree} className="relative pl-10 pb-6 last:pb-0">
                     <div
-                      className={`absolute left-[7px] top-6 w-3.5 h-3.5 rounded-full ${c.dot} ring-4 ring-[#070711]`}
+                      className={`absolute left-[7px] top-6 w-3.5 h-3.5 rounded-full ${c.dot} ring-4 ring-[#050608]`}
                     />
 
                     <TiltCard glowColor={edu.color} delay={i * 0.1} className="p-6">
-                      <h4 className="font-display text-lg sm:text-xl font-bold text-[#F5F4FA] mb-1.5 leading-snug">
+                      <h4 className="font-display text-lg sm:text-xl font-bold text-[#F8FAFC] mb-1.5 leading-snug">
                         {edu.degree}
                       </h4>
                       <p className={`font-body text-sm sm:text-base font-medium ${c.text} mb-4`}>
                         {edu.institution}
                       </p>
 
-                      <div className="flex flex-wrap gap-4 mb-4 text-xs text-[#A5A2B5] font-mono">
+                      <div className="flex flex-wrap gap-4 mb-4 text-xs text-[#94A3B8] font-mono">
                         <span className="flex items-center gap-1.5">
-                          <Calendar size={13} className="text-[#39BDF8]" /> {edu.period}
+                          <Calendar size={13} className="text-[#38BDF8]" /> {edu.period}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <MapPin size={13} className="text-[#8957FF]" /> {edu.location}
+                          <MapPin size={13} className="text-[#CBD5E1]" /> {edu.location}
                         </span>
                       </div>
 

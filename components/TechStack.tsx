@@ -19,7 +19,7 @@ const levelSegments: Record<SkillLevel, number> = {
 
 const techGroups: {
   title: string;
-  accent: "violet" | "indigo" | "cyan";
+  accent: "sky" | "silver" | "ice";
   badgeClass: string;
   textClass: string;
   segmentClass: string;
@@ -28,11 +28,11 @@ const techGroups: {
 }[] = [
   {
     title: "AI / ML Core",
-    accent: "violet",
-    badgeClass: "bg-[#8957FF]/12 border-[#8957FF]/30 text-[#A98BFF]",
-    textClass: "text-[#A98BFF]",
-    segmentClass: "bg-[#8957FF]",
-    segmentGlow: "0 0 8px rgba(137,87,255,0.65)",
+    accent: "sky",
+    badgeClass: "bg-[#38BDF8]/12 border-[#38BDF8]/30 text-[#38BDF8]",
+    textClass: "text-[#38BDF8]",
+    segmentClass: "bg-[#38BDF8]",
+    segmentGlow: "0 0 8px rgba(56,189,248,0.65)",
     items: [
       { name: "LangChain", emoji: "🔗", level: "Advanced" },
       { name: "LangGraph", emoji: "🕸️", level: "Advanced" },
@@ -44,11 +44,11 @@ const techGroups: {
   },
   {
     title: "Backend & Frameworks",
-    accent: "indigo",
-    badgeClass: "bg-[#6555E8]/12 border-[#6555E8]/35 text-[#8E82FF]",
-    textClass: "text-[#8E82FF]",
-    segmentClass: "bg-[#6555E8]",
-    segmentGlow: "0 0 8px rgba(101,85,232,0.65)",
+    accent: "silver",
+    badgeClass: "bg-[#CBD5E1]/10 border-[#CBD5E1]/30 text-[#E2E8F0]",
+    textClass: "text-[#CBD5E1]",
+    segmentClass: "bg-[#E2E8F0]",
+    segmentGlow: "0 0 8px rgba(226,232,240,0.55)",
     items: [
       { name: "Python", emoji: "🐍", level: "Advanced" },
       { name: "FastAPI", emoji: "🚀", level: "Advanced" },
@@ -60,11 +60,11 @@ const techGroups: {
   },
   {
     title: "Frontend & Databases",
-    accent: "cyan",
-    badgeClass: "bg-[#39BDF8]/10 border-[#39BDF8]/30 text-[#39BDF8]",
-    textClass: "text-[#39BDF8]",
-    segmentClass: "bg-[#39BDF8]",
-    segmentGlow: "0 0 8px rgba(57,189,248,0.6)",
+    accent: "ice",
+    badgeClass: "bg-[#7DD3FC]/10 border-[#7DD3FC]/30 text-[#7DD3FC]",
+    textClass: "text-[#7DD3FC]",
+    segmentClass: "bg-[#7DD3FC]",
+    segmentGlow: "0 0 8px rgba(125,211,252,0.6)",
     items: [
       { name: "Next.js", emoji: "⬛", level: "Intermediate" },
       { name: "React", emoji: "⚛️", level: "Intermediate" },
@@ -94,7 +94,7 @@ export default function TechStack() {
     <section id="stack" className="relative py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6555E8]/25 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/25 to-transparent pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -110,7 +110,7 @@ export default function TechStack() {
           <h2 className="section-title mb-4">
             Tools I <span className="text-gradient-accent">Build With</span>
           </h2>
-          <p className="font-body text-[#A5A2B5] max-w-2xl mx-auto">
+          <p className="font-body text-[#94A3B8] max-w-2xl mx-auto">
             My AI engineering toolkit — from LLM orchestration to full-stack deployment.
           </p>
         </motion.div>
@@ -136,13 +136,13 @@ export default function TechStack() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: gi * 0.08 + ii * 0.04 }}
-                        className="group/item flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#070711]/55 border border-[rgba(150,125,255,0.12)] hover:border-[#8957FF]/40 hover:bg-[#8957FF]/[0.06] transition-all duration-200"
+                        className="group/item flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#050608]/65 border border-[rgba(203,213,225,0.12)] hover:border-[#38BDF8]/45 hover:bg-[#38BDF8]/[0.05] transition-all duration-200"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span className="text-base transition-transform duration-200 group-hover/item:scale-110">
                             {emoji}
                           </span>
-                          <span className="font-body text-sm font-medium text-[#F5F4FA] truncate">
+                          <span className="font-body text-sm font-medium text-[#F8FAFC] truncate">
                             {name}
                           </span>
                         </div>
@@ -190,7 +190,7 @@ export default function TechStack() {
           {extraTags.map((tag) => (
             <span
               key={tag}
-              className="glass-surface px-4 py-1.5 rounded-full font-mono text-xs text-[#A5A2B5] hover:text-[#F5F4FA] hover:border-[#8957FF]/45 hover:shadow-[0_0_16px_-4px_rgba(137,87,255,0.4)] transition-all duration-200 cursor-default"
+              className="glass-surface px-4 py-1.5 rounded-full font-mono text-xs text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#38BDF8]/45 hover:shadow-[0_0_16px_-4px_rgba(56,189,248,0.4)] transition-all duration-200 cursor-default"
             >
               {tag}
             </span>

@@ -7,25 +7,25 @@ import { cn } from "@/lib/utils";
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: "violet" | "indigo" | "cyan";
+  glowColor?: "sky" | "silver" | "ice";
   delay?: number;
   tiltMax?: number;
 }
 
 const glowPalette = {
-  violet: "rgba(137, 87, 255, 0.22)",
-  indigo: "rgba(101, 85, 232, 0.22)",
-  cyan: "rgba(57, 189, 248, 0.2)",
+  sky: "rgba(56, 189, 248, 0.2)",
+  silver: "rgba(226, 232, 240, 0.16)",
+  ice: "rgba(125, 211, 252, 0.2)",
 };
 
 /**
- * Interactive glass card with subtle 3D perspective tilt and cursor-reactive edge/surface glow.
+ * Interactive glass card with subtle 3D perspective tilt and cursor-reactive Sky Blue / Silver border illumination.
  * Automatically disables tilt on touch devices and respects prefers-reduced-motion.
  */
 export default function TiltCard({
   children,
   className,
-  glowColor = "violet",
+  glowColor = "sky",
   delay = 0,
   tiltMax = 4.5,
 }: TiltCardProps) {
@@ -42,7 +42,7 @@ export default function TiltCard({
   const rotateY = useSpring(rawRotateY, { stiffness: 220, damping: 24 });
 
   const spotBg = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, ${glowPalette[glowColor]}, transparent 70%)`;
-  const borderBg = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(137, 87, 255, 0.55), rgba(57, 189, 248, 0.25) 45%, transparent 72%)`;
+  const borderBg = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(56, 189, 248, 0.65), rgba(226, 232, 240, 0.35) 45%, transparent 72%)`;
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
@@ -92,11 +92,10 @@ export default function TiltCard({
       }
       className={cn(
         "relative overflow-hidden glass rounded-2xl transition-[border-color,box-shadow] duration-300",
-        isHovered && "border-[rgba(137,87,255,0.42)] shadow-[0_14px_40px_-14px_rgba(137,87,255,0.28)]",
+        isHovered && "border-[rgba(56,189,248,0.42)] shadow-[0_14px_40px_-14px_rgba(56,189,248,0.24)]",
         className
       )}
     >
-      {/* Illuminated border spotlight */}
       {canTilt && (
         <motion.div
           aria-hidden="true"
@@ -113,7 +112,6 @@ export default function TiltCard({
         />
       )}
 
-      {/* Subtle internal cursor surface glow */}
       {canTilt && (
         <motion.div
           aria-hidden="true"

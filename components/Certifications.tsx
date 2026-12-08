@@ -10,7 +10,7 @@ const certifications = [
     issuer: "Google Cloud via Simplilearn SkillUp",
     date: "Issued May 2026",
     skills: ["Generative AI", "Large Language Models", "Prompt Engineering", "AI Workflows"],
-    color: "violet" as const,
+    color: "sky" as const,
     link: "/certificates/rutuja-deshmukh-generative-ai.pdf",
   },
   {
@@ -18,7 +18,7 @@ const certifications = [
     issuer: "Infosys Springboard",
     date: "Issued Feb 2026",
     skills: ["Apache Spark", "Big Data Analytics", "Distributed Computing"],
-    color: "indigo" as const,
+    color: "silver" as const,
     link: "/certificates/rutuja-deshmukh-apache-spark.pdf",
   },
   {
@@ -26,7 +26,7 @@ const certifications = [
     issuer: "Spoken Tutorial Project, IIT Bombay",
     date: "Issued Dec 2025",
     skills: ["Python (Programming Language)", "Problem Solving", "Data Structures"],
-    color: "cyan" as const,
+    color: "ice" as const,
     link: "/certificates/rutuja-deshmukh-python-iit-bombay.pdf",
   },
   {
@@ -34,7 +34,7 @@ const certifications = [
     issuer: "Amazon Web Services (AWS)",
     date: "Issued Oct 2025",
     skills: ["Cloud Computing", "AWS Core Services", "Cloud Security", "Deployment"],
-    color: "violet" as const,
+    color: "sky" as const,
     link: "/certificates/rutuja-deshmukh-aws-foundations.pdf",
   },
   {
@@ -42,7 +42,7 @@ const certifications = [
     issuer: "Spoken Tutorial Project, IIT Bombay",
     date: "Issued Apr 2025",
     skills: ["Java", "Object-Oriented Programming (OOP)"],
-    color: "indigo" as const,
+    color: "silver" as const,
     link: "/certificates/rutuja-deshmukh-java-iit-bombay.pdf",
   },
   {
@@ -50,26 +50,26 @@ const certifications = [
     issuer: "Infosys Springboard",
     date: "Issued Sep 2024",
     skills: ["Database Management System (DBMS)", "SQL"],
-    color: "cyan" as const,
+    color: "ice" as const,
     link: "/certificates/rutuja-deshmukh-dbms-infosys.pdf",
   },
 ];
 
 const colorMap = {
-  violet: {
-    text: "text-[#A98BFF]",
-    border: "border-[#8957FF]/30",
-    bg: "bg-[#8957FF]/12",
+  sky: {
+    text: "text-[#38BDF8]",
+    border: "border-[#38BDF8]/30",
+    bg: "bg-[#38BDF8]/10",
   },
-  indigo: {
-    text: "text-[#8E82FF]",
-    border: "border-[#6555E8]/35",
-    bg: "bg-[#6555E8]/12",
+  silver: {
+    text: "text-[#E2E8F0]",
+    border: "border-[#CBD5E1]/30",
+    bg: "bg-[#CBD5E1]/10",
   },
-  cyan: {
-    text: "text-[#39BDF8]",
-    border: "border-[#39BDF8]/30",
-    bg: "bg-[#39BDF8]/10",
+  ice: {
+    text: "text-[#7DD3FC]",
+    border: "border-[#7DD3FC]/30",
+    bg: "bg-[#7DD3FC]/10",
   },
 };
 
@@ -78,7 +78,7 @@ export default function Certifications() {
     <section id="certifications" className="relative py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6555E8]/25 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/25 to-transparent pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -94,7 +94,7 @@ export default function Certifications() {
           <h2 className="section-title mb-4">
             Professional <span className="text-gradient-accent">Certifications</span>
           </h2>
-          <p className="font-body text-[#A5A2B5] max-w-2xl mx-auto">
+          <p className="font-body text-[#94A3B8] max-w-2xl mx-auto">
             Technical certifications and specialized training validating core skills in Generative AI, Big Data, Cloud, and Software Engineering.
           </p>
         </motion.div>
@@ -122,10 +122,10 @@ export default function Certifications() {
                       className={`${c.text} transition-transform duration-300 group-hover:scale-110`}
                     />
                   </div>
-                  <h3 className="font-display font-bold text-[#F5F4FA] text-lg mb-1.5 leading-snug">
+                  <h3 className="font-display font-bold text-[#F8FAFC] text-lg mb-1.5 leading-snug">
                     {cert.name}
                   </h3>
-                  <p className="font-body text-sm text-[#A5A2B5] mb-5">
+                  <p className="font-body text-sm text-[#94A3B8] mb-5">
                     {cert.issuer}
                   </p>
                 </div>
@@ -135,7 +135,7 @@ export default function Certifications() {
                     {cert.skills.map((s) => (
                       <span
                         key={s}
-                        className="text-[11px] font-mono bg-[#070711]/70 text-[#A5A2B5] px-2.5 py-0.5 rounded-full border border-[rgba(150,125,255,0.16)]"
+                        className="text-[11px] font-mono bg-[#050608]/75 text-[#CBD5E1] px-2.5 py-0.5 rounded-full border border-[rgba(203,213,225,0.16)]"
                       >
                         {s}
                       </span>
@@ -143,7 +143,7 @@ export default function Certifications() {
                   </div>
 
                   {cert.link && (
-                    <div className="border-t border-[rgba(150,125,255,0.14)] pt-4">
+                    <div className="border-t border-[rgba(203,213,225,0.14)] pt-4">
                       <a
                         href={cert.link}
                         target="_blank"

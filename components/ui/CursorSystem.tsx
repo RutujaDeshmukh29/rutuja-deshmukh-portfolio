@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
 /**
- * Global cursor-reactive lighting and subtle ambient depth shift.
+ * Global cursor-reactive lighting and subtle ambient depth shift in Sky Blue & Silver.
  * Automatically disabled on touch devices and when prefers-reduced-motion is enabled.
  */
 export default function CursorSystem() {
@@ -22,7 +22,7 @@ export default function CursorSystem() {
   const bgShiftX = useSpring(normX, { stiffness: 60, damping: 25 });
   const bgShiftY = useSpring(normY, { stiffness: 60, damping: 25 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(620px circle at ${spotX}px ${spotY}px, rgba(137, 87, 255, 0.11), rgba(57, 189, 248, 0.04) 42%, transparent 72%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(620px circle at ${spotX}px ${spotY}px, rgba(56, 189, 248, 0.11), rgba(226, 232, 240, 0.045) 42%, transparent 72%)`;
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
@@ -54,7 +54,7 @@ export default function CursorSystem() {
 
   return (
     <>
-      {/* Subtle ambient nebula layer shifting gently with cursor */}
+      {/* Subtle ambient silver & sky-blue nebula layer shifting gently with cursor */}
       <motion.div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
@@ -62,11 +62,11 @@ export default function CursorSystem() {
       >
         <div
           className="absolute -top-48 left-1/4 w-[720px] h-[520px] rounded-full blur-[150px]"
-          style={{ background: "radial-gradient(circle, rgba(137,87,255,0.11), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.1), transparent 70%)" }}
         />
         <div
           className="absolute bottom-[-160px] right-1/5 w-[640px] h-[480px] rounded-full blur-[150px]"
-          style={{ background: "radial-gradient(circle, rgba(57,189,248,0.07), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(203,213,225,0.07), transparent 70%)" }}
         />
       </motion.div>
 

@@ -94,18 +94,18 @@ export default function Hero() {
       onMouseLeave={handlePointerLeave}
       className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 pb-14 lg:pt-32 lg:pb-16"
     >
-      {/* Subtle architectural grid & ambient violet horizon */}
-      <div aria-hidden="true" className="absolute inset-0 grid-bg opacity-35 pointer-events-none" />
+      {/* Subtle silver grid & ambient sky-blue/silver horizon */}
+      <div aria-hidden="true" className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
       <div
         aria-hidden="true"
-        className="absolute top-1/2 right-[8%] -translate-y-1/2 w-[620px] h-[620px] rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/2 right-[8%] -translate-y-1/2 w-[640px] h-[640px] rounded-full blur-[160px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(137,87,255,0.22) 0%, rgba(101,85,232,0.09) 48%, transparent 72%)",
+            "radial-gradient(circle, rgba(56,189,248,0.2) 0%, rgba(203,213,225,0.08) 48%, transparent 72%)",
         }}
       />
 
-      {/* Subtle sweeping horizon arc */}
+      {/* Sweeping silver-to-sky horizon arc */}
       <svg
         aria-hidden="true"
         className="hidden md:block absolute inset-0 w-full h-full pointer-events-none opacity-35"
@@ -115,10 +115,10 @@ export default function Hero() {
       >
         <defs>
           <linearGradient id="heroHorizon" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#8957FF" stopOpacity="0" />
-            <stop offset="50%" stopColor="#8957FF" stopOpacity="0.45" />
-            <stop offset="85%" stopColor="#39BDF8" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#39BDF8" stopOpacity="0" />
+            <stop offset="0%" stopColor="#CBD5E1" stopOpacity="0" />
+            <stop offset="50%" stopColor="#CBD5E1" stopOpacity="0.4" />
+            <stop offset="85%" stopColor="#38BDF8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -141,12 +141,12 @@ export default function Hero() {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5"
             >
               <span className="inline-flex items-center gap-2 glass-surface rounded-full px-3.5 py-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                <span className="text-xs font-mono text-[#F5F4FA]/90 tracking-wide">
+                <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse shadow-[0_0_10px_#38BDF8]" />
+                <span className="text-xs font-mono text-[#E2E8F0] tracking-wide">
                   Open to AI Engineering Roles
                 </span>
               </span>
-              <span className="font-mono text-[#39BDF8] text-xs sm:text-sm tracking-[0.18em] uppercase">
+              <span className="font-mono text-[#38BDF8] text-xs sm:text-sm tracking-[0.18em] uppercase">
                 Hello, I&apos;m
               </span>
             </motion.div>
@@ -158,7 +158,7 @@ export default function Hero() {
               transition={{ delay: 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] xl:text-[6rem] font-bold tracking-tight mb-4 leading-[0.98]"
             >
-              <span className="block text-[#F5F4FA]">Rutuja</span>
+              <span className="block text-[#F8FAFC]">Rutuja</span>
               <span className="block text-gradient-accent">Deshmukh</span>
             </motion.h1>
 
@@ -169,12 +169,12 @@ export default function Hero() {
               transition={{ delay: 0.25 }}
               className="flex items-center justify-center lg:justify-start gap-3 mb-5"
             >
-              <span className="h-px w-8 bg-gradient-to-r from-[#8957FF] to-[#39BDF8] hidden sm:block" />
+              <span className="h-px w-8 bg-gradient-to-r from-[#CBD5E1] to-[#38BDF8] hidden sm:block" />
               <div className="h-8 flex items-center gap-1">
-                <span className="font-display text-xl sm:text-2xl font-semibold text-[#F5F4FA]">
+                <span className="font-display text-xl sm:text-2xl font-semibold text-[#E2E8F0]">
                   {displayed}
                 </span>
-                <span className="typing-cursor font-display text-xl sm:text-2xl text-[#39BDF8] font-light">
+                <span className="typing-cursor font-display text-xl sm:text-2xl text-[#38BDF8] font-light">
                   |
                 </span>
               </div>
@@ -185,12 +185,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.55 }}
-              className="font-body text-[#A5A2B5] text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed"
+              className="font-body text-[#94A3B8] text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed"
             >
               I build intelligent AI systems using{" "}
-              <span className="text-[#39BDF8] font-medium">RAG architectures</span>,{" "}
-              <span className="text-[#A98BFF] font-medium">LangGraph workflows</span>, and{" "}
-              <span className="text-[#F5F4FA] font-medium">multi-agent orchestration</span>.
+              <span className="text-[#38BDF8] font-medium">RAG architectures</span>,{" "}
+              <span className="text-[#E2E8F0] font-medium">LangGraph workflows</span>, and{" "}
+              <span className="text-[#7DD3FC] font-medium">multi-agent orchestration</span>.
               Turning cutting-edge AI research into production-ready applications.
             </motion.p>
 
@@ -214,7 +214,7 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   className="btn-ghost flex items-center gap-2 text-sm"
                 >
-                  <Github size={15} className="text-[#8957FF]" />
+                  <Github size={15} className="text-[#CBD5E1]" />
                   GitHub
                 </a>
               </Magnetic>
@@ -224,7 +224,7 @@ export default function Hero() {
                   download
                   className="btn-ghost flex items-center gap-2 text-sm"
                 >
-                  <Download size={15} className="text-[#39BDF8]" />
+                  <Download size={15} className="text-[#38BDF8]" />
                   Resume
                 </a>
               </Magnetic>
@@ -234,13 +234,13 @@ export default function Hero() {
                   download
                   className="btn-ghost flex items-center gap-2 text-sm"
                 >
-                  <Download size={15} className="text-[#8957FF]" />
+                  <Download size={15} className="text-[#CBD5E1]" />
                   Tech Profile
                 </a>
               </Magnetic>
               <Magnetic>
                 <a href="#contact" className="btn-ghost flex items-center gap-2 text-sm">
-                  <Linkedin size={15} className="text-[#39BDF8]" />
+                  <Linkedin size={15} className="text-[#38BDF8]" />
                   Let&apos;s Connect
                 </a>
               </Magnetic>
@@ -253,19 +253,19 @@ export default function Hero() {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="glass rounded-2xl max-w-2xl mx-auto lg:mx-0 px-3 sm:px-5 py-3.5"
             >
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(150,125,255,0.16)]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(203,213,225,0.16)]">
                 {heroStats.map(({ value, label, icon: Icon }) => (
                   <div key={label} className="py-2 sm:py-1 px-2.5 text-center group">
                     <div className="flex items-center justify-center gap-1.5 mb-0.5">
                       <Icon
                         size={14}
-                        className="text-[#8957FF] group-hover:text-[#39BDF8] transition-colors"
+                        className="text-[#CBD5E1] group-hover:text-[#38BDF8] transition-colors"
                       />
-                      <span className="font-display text-lg sm:text-xl font-bold text-[#F5F4FA]">
+                      <span className="font-display text-lg sm:text-xl font-bold text-[#F8FAFC]">
                         {value}
                       </span>
                     </div>
-                    <div className="font-mono text-[10px] text-[#A5A2B5] uppercase tracking-[0.14em]">
+                    <div className="font-mono text-[10px] text-[#94A3B8] uppercase tracking-[0.14em]">
                       {label}
                     </div>
                   </div>
@@ -282,25 +282,25 @@ export default function Hero() {
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex items-center justify-center w-[310px] h-[310px] sm:w-[390px] sm:h-[390px] lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px]"
             >
-              {/* Deep violet & cyan ambient backlight */}
+              {/* Deep sky-blue & silver ambient backlight */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 rounded-full blur-3xl opacity-75 pointer-events-none"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(137,87,255,0.48) 0%, rgba(101,85,232,0.22) 48%, rgba(57,189,248,0.12) 72%, transparent 82%)",
+                    "radial-gradient(circle, rgba(56,189,248,0.38) 0%, rgba(203,213,225,0.18) 48%, rgba(14,165,233,0.1) 72%, transparent 82%)",
                 }}
               />
 
-              {/* Outer dashed precision ring */}
+              {/* Outer dashed precision silver ring */}
               <motion.div
                 aria-hidden="true"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-3 rounded-full border border-dashed border-[rgba(150,125,255,0.22)] pointer-events-none"
+                className="absolute -inset-3 rounded-full border border-dashed border-[rgba(203,213,225,0.24)] pointer-events-none"
               />
 
-              {/* Tilted cursor-reactive orbital light ring */}
+              {/* Tilted cursor-reactive orbital sky-blue & silver light ring */}
               <motion.div
                 aria-hidden="true"
                 style={
@@ -315,7 +315,7 @@ export default function Hero() {
                 className="absolute -inset-8 sm:-inset-10 pointer-events-none flex items-center justify-center"
               >
                 <div
-                  className="w-full h-[52%] rounded-full border border-[#8957FF]/45 shadow-[0_0_24px_rgba(137,87,255,0.25)] relative"
+                  className="w-full h-[52%] rounded-full border border-[#38BDF8]/45 shadow-[0_0_24px_rgba(56,189,248,0.22)] relative"
                   style={{ transform: "rotate(-16deg)" }}
                 >
                   <motion.span
@@ -323,7 +323,7 @@ export default function Hero() {
                     transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                     className="absolute inset-0 block"
                   >
-                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#39BDF8] shadow-[0_0_16px_#39BDF8]" />
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_16px_#38BDF8]" />
                   </motion.span>
                 </div>
               </motion.div>
@@ -339,9 +339,9 @@ export default function Hero() {
                       }
                     : undefined
                 }
-                className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-br from-[#8957FF] via-[#6555E8] to-[#39BDF8]/85 shadow-[0_0_60px_-8px_rgba(137,87,255,0.65)]"
+                className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-br from-[#F8FAFC] via-[#7DD3FC] to-[#0EA5E9] shadow-[0_0_60px_-8px_rgba(56,189,248,0.55)]"
               >
-                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0C0B19]">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0B0E14]">
                   <Image
                     src="/profile.png"
                     alt="Rutuja Deshmukh"
@@ -350,13 +350,13 @@ export default function Hero() {
                     className="object-cover object-top scale-[1.03]"
                     priority
                   />
-                  {/* Subtle bottom vignette blending portrait into dark UI */}
+                  {/* Subtle bottom vignette blending portrait into dark obsidian UI */}
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 rounded-full pointer-events-none"
                     style={{
                       background:
-                        "radial-gradient(circle at 50% 35%, transparent 56%, rgba(7,7,17,0.55) 100%)",
+                        "radial-gradient(circle at 50% 35%, transparent 56%, rgba(5,6,8,0.58) 100%)",
                     }}
                   />
                 </div>
@@ -374,14 +374,14 @@ export default function Hero() {
         >
           <a
             href="#about"
-            className="inline-flex flex-col items-center gap-1.5 text-[#A5A2B5]/70 hover:text-[#F5F4FA] transition-colors"
+            className="inline-flex flex-col items-center gap-1.5 text-[#94A3B8]/80 hover:text-[#F8FAFC] transition-colors"
           >
             <span className="font-mono text-[10px] tracking-[0.25em] uppercase">scroll</span>
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <ArrowDown size={16} className="text-[#8957FF]" />
+              <ArrowDown size={16} className="text-[#38BDF8]" />
             </motion.div>
           </a>
         </motion.div>

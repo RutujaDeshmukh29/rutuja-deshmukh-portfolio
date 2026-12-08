@@ -30,7 +30,7 @@ interface Project {
   demo?: string;
   icon: React.ElementType;
   badge?: string;
-  accentColor: "violet" | "indigo" | "cyan";
+  accentColor: "sky" | "silver" | "ice";
 }
 
 const projects: Project[] = [
@@ -55,7 +55,7 @@ const projects: Project[] = [
     demo: "https://ai-multi-agent-workspace.vercel.app/",
     icon: Bot,
     badge: "🏆 Flagship",
-    accentColor: "violet",
+    accentColor: "sky",
   },
   {
     id: "adapted-ai",
@@ -75,9 +75,10 @@ const projects: Project[] = [
       "Dual-Factor Parent Observer Portal with real-time study telemetry and zero access to student tests",
     ],
     github: "https://github.com/RutujaDeshmukh29/Adaptive-AI",
+    demo: "https://adaptive-ai-seven.vercel.app/",
     icon: BrainCircuit,
     badge: "🧠 Adaptive EdTech AI",
-    accentColor: "indigo",
+    accentColor: "silver",
   },
   {
     id: "signaliq",
@@ -100,7 +101,7 @@ const projects: Project[] = [
     demo: "https://signaliq-ai.vercel.app/",
     icon: TrendingUp,
     badge: "🚀 Live Demo",
-    accentColor: "cyan",
+    accentColor: "ice",
   },
   {
     id: "learning",
@@ -123,7 +124,7 @@ const projects: Project[] = [
     demo: "https://ai-learning-companion-study-assistanti.streamlit.app/",
     icon: BookOpen,
     badge: "🚀 Live Demo",
-    accentColor: "violet",
+    accentColor: "sky",
   },
   {
     id: "ecocart",
@@ -155,7 +156,7 @@ const projects: Project[] = [
     demo: "https://ecocart-ecom-website.vercel.app/",
     icon: Leaf,
     badge: "🚀 Live Demo",
-    accentColor: "indigo",
+    accentColor: "silver",
   },
   {
     id: "agrobot",
@@ -178,7 +179,7 @@ const projects: Project[] = [
     demo: "https://ijarcce.com/papers/agrobot-ai-powered-smart-robotic-lawn-mower/",
     icon: Cpu,
     badge: "📄 Published",
-    accentColor: "cyan",
+    accentColor: "ice",
   },
 ];
 
@@ -190,28 +191,32 @@ const accentMap: Record<
     bg: string;
     panelGrad: string;
     iconBg: string;
+    iconText: string;
   }
 > = {
-  violet: {
-    text: "text-[#A98BFF]",
-    border: "border-[#8957FF]/30",
-    bg: "bg-[#8957FF]/10",
-    panelGrad: "from-[#8957FF]/22 via-[#6555E8]/12 to-[#0C0B19]",
-    iconBg: "from-[#8957FF] to-[#6555E8]",
+  sky: {
+    text: "text-[#38BDF8]",
+    border: "border-[#38BDF8]/30",
+    bg: "bg-[#38BDF8]/10",
+    panelGrad: "from-[#38BDF8]/16 via-[#0EA5E9]/8 to-[#0B0E14]",
+    iconBg: "from-[#E2E8F0] via-[#7DD3FC] to-[#38BDF8]",
+    iconText: "text-[#050608]",
   },
-  indigo: {
-    text: "text-[#8E82FF]",
-    border: "border-[#6555E8]/35",
-    bg: "bg-[#6555E8]/12",
-    panelGrad: "from-[#6555E8]/24 via-[#8957FF]/10 to-[#0C0B19]",
-    iconBg: "from-[#6555E8] to-[#8957FF]",
+  silver: {
+    text: "text-[#E2E8F0]",
+    border: "border-[#CBD5E1]/30",
+    bg: "bg-[#CBD5E1]/10",
+    panelGrad: "from-[#CBD5E1]/16 via-[#38BDF8]/8 to-[#0B0E14]",
+    iconBg: "from-[#F8FAFC] via-[#CBD5E1] to-[#94A3B8]",
+    iconText: "text-[#050608]",
   },
-  cyan: {
-    text: "text-[#39BDF8]",
-    border: "border-[#39BDF8]/30",
-    bg: "bg-[#39BDF8]/10",
-    panelGrad: "from-[#39BDF8]/18 via-[#6555E8]/12 to-[#0C0B19]",
-    iconBg: "from-[#39BDF8] to-[#6555E8]",
+  ice: {
+    text: "text-[#7DD3FC]",
+    border: "border-[#7DD3FC]/30",
+    bg: "bg-[#7DD3FC]/10",
+    panelGrad: "from-[#7DD3FC]/16 via-[#CBD5E1]/8 to-[#0B0E14]",
+    iconBg: "from-[#BAE6FD] via-[#38BDF8] to-[#0284C7]",
+    iconText: "text-[#050608]",
   },
 };
 
@@ -244,28 +249,28 @@ function ProjectModal({
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-[#070711]/80 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#050608]/85 backdrop-blur-md" />
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 18 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 18 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="relative glass rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[rgba(150,125,255,0.28)] shadow-[0_24px_80px_-12px_rgba(137,87,255,0.35)]"
+        className="relative glass rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[rgba(203,213,225,0.28)] shadow-[0_24px_80px_-12px_rgba(56,189,248,0.3)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close project details"
-          className="absolute top-4 right-4 p-2 rounded-full glass-surface text-[#A5A2B5] hover:text-[#F5F4FA] hover:border-[#8957FF]/50 transition-colors"
+          className="absolute top-4 right-4 p-2 rounded-full glass-surface text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#38BDF8]/50 transition-colors"
         >
           <X size={18} />
         </button>
 
         <div className="flex items-center gap-4 mb-6 pr-8">
           <div
-            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.iconBg} flex items-center justify-center flex-shrink-0 shadow-[0_0_24px_-4px_rgba(137,87,255,0.55)]`}
+            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.iconBg} flex items-center justify-center flex-shrink-0 shadow-[0_0_24px_-4px_rgba(56,189,248,0.5)]`}
           >
-            <Icon size={26} className="text-[#F5F4FA]" />
+            <Icon size={26} className={c.iconText} />
           </div>
           <div>
             {project.badge && (
@@ -275,33 +280,33 @@ function ProjectModal({
             )}
             <h3
               id="project-modal-title"
-              className="font-display text-xl font-bold text-[#F5F4FA] leading-tight"
+              className="font-display text-xl font-bold text-[#F8FAFC] leading-tight"
             >
               {project.title}
             </h3>
           </div>
         </div>
 
-        <p className="font-body text-[#A5A2B5] leading-relaxed mb-6 whitespace-pre-line">
+        <p className="font-body text-[#94A3B8] leading-relaxed mb-6 whitespace-pre-line">
           {project.longDesc}
         </p>
 
         <div className="mb-6">
-          <h4 className="font-mono font-semibold text-[#F5F4FA] mb-3 text-xs uppercase tracking-wider">
+          <h4 className="font-mono font-semibold text-[#F8FAFC] mb-3 text-xs uppercase tracking-wider">
             Key Features
           </h4>
           <div className="grid sm:grid-cols-2 gap-2.5">
             {project.features.map((f) => (
               <div key={f} className="flex items-start gap-2">
                 <ChevronRight size={14} className={`${c.text} mt-0.5 flex-shrink-0`} />
-                <span className="font-body text-sm text-[#A5A2B5]">{f}</span>
+                <span className="font-body text-sm text-[#94A3B8]">{f}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className="mb-7">
-          <h4 className="font-mono font-semibold text-[#F5F4FA] mb-3 text-xs uppercase tracking-wider">
+          <h4 className="font-mono font-semibold text-[#F8FAFC] mb-3 text-xs uppercase tracking-wider">
             Tech Stack
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -347,14 +352,12 @@ function ProjectModal({
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const flagship = projects[0];
-  const restProjects = projects.slice(1);
 
   return (
     <section id="projects" className="relative py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8957FF]/25 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#CBD5E1]/25 to-transparent pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -370,144 +373,42 @@ export default function Projects() {
           <h2 className="section-title mb-4">
             AI Systems I&apos;ve <span className="text-gradient-accent">Built</span>
           </h2>
-          <p className="font-body text-[#A5A2B5] max-w-2xl mx-auto">
+          <p className="font-body text-[#94A3B8] max-w-2xl mx-auto">
             Real-world AI applications demonstrating production-grade architecture
             and engineering depth.
           </p>
         </motion.div>
 
-        {/* Flagship featured card */}
-        {(() => {
-          const c = accentMap[flagship.accentColor];
-          const Icon = flagship.icon;
-          return (
-            <TiltCard
-              glowColor={flagship.accentColor}
-              tiltMax={2.5}
-              className="mb-6 rounded-3xl border-[rgba(137,87,255,0.34)] shadow-[0_20px_60px_-20px_rgba(137,87,255,0.3)] group"
-            >
-              <div className="grid md:grid-cols-5">
-                {/* Left visual panel */}
-                <div
-                  className={`md:col-span-2 relative bg-gradient-to-br ${c.panelGrad} p-7 sm:p-8 flex flex-col justify-between min-h-[240px] border-b md:border-b-0 md:border-r border-[rgba(150,125,255,0.16)] overflow-hidden`}
-                >
-                  <div aria-hidden="true" className="absolute inset-0 grid-bg opacity-35 pointer-events-none" />
-                  <div className="relative z-10">
-                    {flagship.badge && (
-                      <span className="inline-flex items-center gap-1.5 bg-[#8957FF]/20 border border-[#8957FF]/40 text-[#F5F4FA] text-xs font-mono px-3 py-1 rounded-full mb-5">
-                        {flagship.badge}
-                      </span>
-                    )}
-                    <div
-                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.iconBg} flex items-center justify-center mb-4 shadow-[0_0_28px_-4px_rgba(137,87,255,0.7)] transition-transform duration-300 group-hover:scale-105`}
-                    >
-                      <Icon size={28} className="text-[#F5F4FA]" />
-                    </div>
-                    <div className="font-mono text-[#39BDF8] text-xs uppercase tracking-[0.18em]">
-                      {flagship.subtitle}
-                    </div>
-                  </div>
-                  <div className="relative z-10 flex flex-wrap gap-2 mt-6">
-                    {flagship.tech.slice(0, 4).map((t) => (
-                      <span
-                        key={t}
-                        className="bg-[#070711]/70 border border-[rgba(150,125,255,0.2)] text-[#F5F4FA] text-xs px-2.5 py-1 rounded-full font-mono"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right content */}
-                <div className="md:col-span-3 p-7 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-display text-2xl font-bold text-[#F5F4FA] mb-3 leading-tight">
-                      {flagship.title}
-                    </h3>
-                    <p className="font-body text-[#A5A2B5] text-sm sm:text-base leading-relaxed mb-5">
-                      {flagship.description}
-                    </p>
-
-                    <div className="grid sm:grid-cols-2 gap-2 mb-6">
-                      {flagship.features.slice(0, 4).map((f) => (
-                        <div key={f} className="flex items-start gap-2">
-                          <Sparkles size={12} className="text-[#39BDF8] mt-1 flex-shrink-0" />
-                          <span className="font-body text-xs text-[#A5A2B5]">{f}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3">
-                    <Magnetic>
-                      <button
-                        onClick={() => setSelected(flagship)}
-                        className="btn-ghost text-sm py-2 px-4 flex items-center gap-1.5"
-                      >
-                        Details
-                        <ChevronRight size={14} className="text-[#8957FF]" />
-                      </button>
-                    </Magnetic>
-                    {flagship.github && (
-                      <Magnetic>
-                        <a
-                          href={flagship.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-ghost text-sm py-2 px-4 flex items-center gap-2"
-                        >
-                          <Github size={14} />
-                          Code
-                        </a>
-                      </Magnetic>
-                    )}
-                    {flagship.demo && (
-                      <Magnetic>
-                        <a
-                          href={flagship.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary text-sm py-2 px-5 flex items-center gap-2"
-                        >
-                          <ExternalLink size={14} />
-                          Demo
-                        </a>
-                      </Magnetic>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </TiltCard>
-          );
-        })()}
-
-        {/* Remaining projects grid */}
+        {/* Balanced 2x2x2 projects grid */}
         <div className="grid md:grid-cols-2 gap-5">
-          {restProjects.map((project, i) => {
+          {projects.map((project, i) => {
             const c = accentMap[project.accentColor];
             const Icon = project.icon;
+            const isFlagship = project.id === "workspace";
             return (
               <TiltCard
                 key={project.id}
                 glowColor={project.accentColor}
-                delay={i * 0.08}
-                className="p-6 sm:p-7 flex flex-col justify-between group"
+                delay={i * 0.06}
+                className={`p-6 sm:p-7 flex flex-col justify-between group ${
+                  isFlagship
+                    ? "border-[rgba(56,189,248,0.38)] shadow-[0_18px_50px_-20px_rgba(56,189,248,0.28)]"
+                    : ""
+                }`}
               >
                 <div>
-                  {/* Card header */}
                   <div className="flex items-start justify-between gap-4 mb-5">
                     <div className="flex items-center gap-3.5">
                       <div
-                        className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.iconBg} flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_-4px_rgba(137,87,255,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                        className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.iconBg} flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_-4px_rgba(56,189,248,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
                       >
-                        <Icon size={20} className="text-[#F5F4FA]" />
+                        <Icon size={20} className={c.iconText} />
                       </div>
                       <div>
                         <div className={`font-mono text-[11px] uppercase tracking-wider ${c.text}`}>
                           {project.subtitle}
                         </div>
-                        <h3 className="font-display text-lg font-bold text-[#F5F4FA] leading-snug">
+                        <h3 className="font-display text-lg font-bold text-[#F8FAFC] leading-snug">
                           {project.title}
                         </h3>
                       </div>
@@ -521,27 +422,24 @@ export default function Projects() {
                     )}
                   </div>
 
-                  {/* Description */}
-                  <p className="font-body text-[#A5A2B5] text-sm leading-relaxed mb-5">
+                  <p className="font-body text-[#94A3B8] text-sm leading-relaxed mb-5">
                     {project.description}
                   </p>
 
-                  {/* Key features */}
                   <div className="grid sm:grid-cols-2 gap-1.5 mb-5">
                     {project.features.slice(0, 4).map((f) => (
                       <div key={f} className="flex items-start gap-1.5">
                         <Sparkles size={11} className={`${c.text} mt-1 flex-shrink-0`} />
-                        <span className="font-body text-xs text-[#A5A2B5]/90">{f}</span>
+                        <span className="font-body text-xs text-[#94A3B8]/90">{f}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Tech pills */}
                   <div className="flex flex-wrap gap-1.5 mb-6">
                     {project.tech.slice(0, 5).map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#070711]/70 border border-[rgba(150,125,255,0.16)] text-[#A5A2B5]"
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#050608]/75 border border-[rgba(203,213,225,0.16)] text-[#CBD5E1]"
                       >
                         {t}
                       </span>
@@ -549,8 +447,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Actions */}
-                <div className="flex flex-wrap gap-2.5 pt-4 border-t border-[rgba(150,125,255,0.14)]">
+                <div className="flex flex-wrap gap-2.5 pt-4 border-t border-[rgba(203,213,225,0.14)]">
                   <button
                     onClick={() => setSelected(project)}
                     className={`btn-ghost text-xs sm:text-sm py-2 px-3.5 flex items-center gap-1.5 ${c.text}`}
@@ -601,9 +498,9 @@ export default function Projects() {
               rel="noopener noreferrer"
               className="btn-ghost inline-flex items-center gap-2 text-sm"
             >
-              <Github size={16} className="text-[#8957FF]" />
+              <Github size={16} className="text-[#CBD5E1]" />
               View All Projects on GitHub
-              <ExternalLink size={14} className="text-[#39BDF8]" />
+              <ExternalLink size={14} className="text-[#38BDF8]" />
             </a>
           </Magnetic>
         </motion.div>

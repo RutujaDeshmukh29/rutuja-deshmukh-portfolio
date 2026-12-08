@@ -24,7 +24,7 @@ export default function Navbar() {
   const navRef = useRef<HTMLDivElement>(null);
   const cursorX = useMotionValue(0);
   const cursorY = useMotionValue(0);
-  const navSheen = useMotionTemplate`radial-gradient(280px circle at ${cursorX}px ${cursorY}px, rgba(137, 87, 255, 0.16), rgba(57, 189, 248, 0.05) 48%, transparent 75%)`;
+  const navSheen = useMotionTemplate`radial-gradient(280px circle at ${cursorX}px ${cursorY}px, rgba(56, 189, 248, 0.16), rgba(226, 232, 240, 0.06) 48%, transparent 75%)`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -71,11 +71,10 @@ export default function Navbar() {
           onMouseLeave={() => setNavHovered(false)}
           className={`pointer-events-auto relative max-w-6xl mx-auto rounded-full px-3 sm:px-4 py-2 transition-all duration-300 glass-surface ${
             scrolled
-              ? "shadow-[0_12px_40px_-10px_rgba(7,7,17,0.9),0_0_24px_-8px_rgba(137,87,255,0.28)] border-[rgba(150,125,255,0.28)]"
-              : "shadow-[0_8px_32px_-12px_rgba(7,7,17,0.75)]"
+              ? "shadow-[0_12px_40px_-10px_rgba(5,6,8,0.92),0_0_24px_-8px_rgba(56,189,248,0.28)] border-[rgba(203,213,225,0.26)]"
+              : "shadow-[0_8px_32px_-12px_rgba(5,6,8,0.8)]"
           }`}
         >
-          {/* Cursor-reactive subtle lighting inside capsule */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-full transition-opacity duration-300"
@@ -85,11 +84,11 @@ export default function Navbar() {
           <div className="relative z-10 flex items-center justify-between gap-2">
             {/* Brand */}
             <a href="#" className="flex items-center gap-2.5 pl-1 group">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#8957FF] via-[#6555E8] to-[#39BDF8]/80 flex items-center justify-center shadow-[0_0_18px_rgba(137,87,255,0.45)] group-hover:shadow-[0_0_24px_rgba(137,87,255,0.7)] transition-shadow duration-300">
-                <span className="font-display font-bold text-sm text-[#F5F4FA]">R</span>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#E2E8F0] via-[#7DD3FC] to-[#0EA5E9] flex items-center justify-center shadow-[0_0_18px_rgba(56,189,248,0.45)] group-hover:shadow-[0_0_24px_rgba(56,189,248,0.75)] transition-shadow duration-300">
+                <span className="font-display font-bold text-sm text-[#050608]">R</span>
               </div>
-              <span className="font-display font-bold text-[#F5F4FA] text-base tracking-tight">
-                Rutuja<span className="text-[#8957FF]">.</span>
+              <span className="font-display font-bold text-[#F8FAFC] text-base tracking-tight">
+                Rutuja<span className="text-[#38BDF8]">.</span>
               </span>
             </a>
 
@@ -104,14 +103,14 @@ export default function Navbar() {
                     href={link.href}
                     className={`relative px-3.5 py-1.5 rounded-full font-body text-[13px] font-medium transition-colors duration-200 ${
                       isActive
-                        ? "text-[#F5F4FA]"
-                        : "text-[#A5A2B5] hover:text-[#F5F4FA]"
+                        ? "text-[#F8FAFC]"
+                        : "text-[#94A3B8] hover:text-[#F8FAFC]"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 rounded-full bg-[#8957FF]/20 border border-[#8957FF]/45 shadow-[0_0_16px_rgba(137,87,255,0.35)]"
+                        className="absolute inset-0 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/45 shadow-[0_0_18px_rgba(56,189,248,0.3)]"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -123,21 +122,21 @@ export default function Navbar() {
 
             {/* Right actions */}
             <div className="hidden lg:flex items-center gap-2">
-              <div className="h-4 w-px bg-[rgba(150,125,255,0.2)] mr-1" />
+              <div className="h-4 w-px bg-[rgba(203,213,225,0.2)] mr-1" />
               <Magnetic strength={0.18}>
                 <a
                   href="/Rutuja_Deshmukh_Resume.pdf"
                   download
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-display font-medium text-[#A5A2B5] hover:text-[#F5F4FA] hover:bg-white/[0.04] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-display font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/[0.04] transition-colors"
                 >
                   Resume
-                  <ExternalLink size={12} className="text-[#39BDF8]" />
+                  <ExternalLink size={12} className="text-[#38BDF8]" />
                 </a>
               </Magnetic>
               <Magnetic strength={0.2}>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-display font-semibold text-[#F5F4FA] bg-gradient-to-r from-[#8957FF] to-[#6555E8] border border-white/15 shadow-[0_0_22px_-4px_rgba(137,87,255,0.7)] hover:shadow-[0_0_28px_-2px_rgba(137,87,255,0.9)] transition-all duration-300"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-display font-semibold text-[#050608] bg-gradient-to-r from-[#E2E8F0] via-[#7DD3FC] to-[#38BDF8] border border-white/40 shadow-[0_0_22px_-4px_rgba(56,189,248,0.7)] hover:shadow-[0_0_28px_-2px_rgba(56,189,248,0.95)] transition-all duration-300"
                 >
                   Let&apos;s Connect
                   <ArrowRight size={13} />
@@ -147,7 +146,7 @@ export default function Navbar() {
 
             {/* Mobile menu trigger */}
             <button
-              className="lg:hidden text-[#A5A2B5] hover:text-[#F5F4FA] transition-colors p-2 rounded-full hover:bg-white/[0.05]"
+              className="lg:hidden text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors p-2 rounded-full hover:bg-white/[0.05]"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
@@ -166,7 +165,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 pt-24 pb-8 px-6 bg-[#070711]/95 backdrop-blur-2xl lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 pt-24 pb-8 px-6 bg-[#050608]/95 backdrop-blur-2xl lg:hidden overflow-y-auto"
           >
             <div className="max-w-md mx-auto flex flex-col gap-1">
               {navLinks.map((link, i) => (
@@ -177,10 +176,10 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04 }}
                   onClick={() => setMobileOpen(false)}
-                  className="py-3.5 px-4 rounded-xl text-[#A5A2B5] hover:text-[#F5F4FA] hover:bg-[#0C0B19] font-display text-lg font-medium border-b border-[rgba(150,125,255,0.12)] transition-colors flex items-center justify-between"
+                  className="py-3.5 px-4 rounded-xl text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#0B0E14] font-display text-lg font-medium border-b border-[rgba(203,213,225,0.12)] transition-colors flex items-center justify-between"
                 >
                   {link.label}
-                  <ArrowRight size={15} className="text-[#8957FF]" />
+                  <ArrowRight size={15} className="text-[#38BDF8]" />
                 </motion.a>
               ))}
               <div className="mt-6 flex flex-col gap-3">

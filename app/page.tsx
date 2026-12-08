@@ -18,7 +18,7 @@ import CursorSystem from "@/components/ui/CursorSystem";
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative min-h-screen bg-[#070711] text-[#F5F4FA] overflow-x-hidden">
+      <main className="relative min-h-screen bg-[#050608] text-[#F8FAFC] overflow-x-hidden">
         <CursorSystem />
         <ParticleBackground />
         <Navbar />

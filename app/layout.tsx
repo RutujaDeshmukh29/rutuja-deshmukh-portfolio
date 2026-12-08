@@ -55,7 +55,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased overflow-x-hidden bg-[#070711] text-[#F5F4FA] selection:bg-[#8957FF]/30 selection:text-[#F5F4FA]">
+      <body className="antialiased overflow-x-hidden bg-[#050608] text-[#F8FAFC] selection:bg-[#38BDF8]/25 selection:text-[#F8FAFC]">
         {children}
       </body>
     </html>

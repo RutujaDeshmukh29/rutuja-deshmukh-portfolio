@@ -9,17 +9,17 @@ interface GlowCardProps {
   delay?: number;
 }
 
-const colorAdapter: Record<NonNullable<GlowCardProps["glowColor"]>, "violet" | "indigo" | "cyan"> = {
-  blue: "indigo",
-  purple: "violet",
-  cyan: "cyan",
-  gold: "violet",
+const colorAdapter: Record<NonNullable<GlowCardProps["glowColor"]>, "sky" | "silver" | "ice"> = {
+  blue: "sky",
+  purple: "ice",
+  cyan: "sky",
+  gold: "silver",
 };
 
 export default function GlowCard({
   children,
   className,
-  glowColor = "purple",
+  glowColor = "cyan",
   delay = 0,
 }: GlowCardProps) {
   return (

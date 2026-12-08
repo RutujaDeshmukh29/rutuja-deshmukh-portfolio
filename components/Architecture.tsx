@@ -18,7 +18,7 @@ const architectures = [
   {
     title: "RAG Pipeline",
     subtitle: "Retrieval-Augmented Generation",
-    color: "violet" as const,
+    color: "sky" as const,
     steps: [
       { icon: Database, label: "Document Ingest", desc: "PDFs, text, data sources" },
       { icon: Search, label: "Semantic Search", desc: "Vector embeddings + ChromaDB" },
@@ -29,7 +29,7 @@ const architectures = [
   {
     title: "Multi-Agent System",
     subtitle: "LangGraph Orchestration",
-    color: "indigo" as const,
+    color: "silver" as const,
     steps: [
       { icon: Network, label: "Router Agent", desc: "Intelligent task routing" },
       { icon: Bot, label: "Specialist Agents", desc: "Research, Code, Plan, Critique" },
@@ -40,7 +40,7 @@ const architectures = [
   {
     title: "Semantic Retrieval",
     subtitle: "Vector Search Workflow",
-    color: "cyan" as const,
+    color: "ice" as const,
     steps: [
       { icon: Database, label: "Chunk & Embed", desc: "Sentence Transformers" },
       { icon: GitBranch, label: "Hybrid Search", desc: "Dense + sparse retrieval" },
@@ -51,26 +51,26 @@ const architectures = [
 ];
 
 const colorMap = {
-  violet: {
-    text: "text-[#A98BFF]",
-    border: "border-[#8957FF]/25",
-    stepBg: "bg-[#070711]/65",
-    iconBg: "bg-[#8957FF]/15 border-[#8957FF]/30",
-    arrow: "text-[#8957FF]/50",
+  sky: {
+    text: "text-[#38BDF8]",
+    border: "border-[#38BDF8]/25",
+    stepBg: "bg-[#050608]/75",
+    iconBg: "bg-[#38BDF8]/12 border-[#38BDF8]/30",
+    arrow: "text-[#38BDF8]/55",
   },
-  indigo: {
-    text: "text-[#8E82FF]",
-    border: "border-[#6555E8]/30",
-    stepBg: "bg-[#070711]/65",
-    iconBg: "bg-[#6555E8]/15 border-[#6555E8]/30",
-    arrow: "text-[#6555E8]/55",
+  silver: {
+    text: "text-[#E2E8F0]",
+    border: "border-[#CBD5E1]/25",
+    stepBg: "bg-[#050608]/75",
+    iconBg: "bg-[#CBD5E1]/10 border-[#CBD5E1]/25",
+    arrow: "text-[#CBD5E1]/50",
   },
-  cyan: {
-    text: "text-[#39BDF8]",
-    border: "border-[#39BDF8]/25",
-    stepBg: "bg-[#070711]/65",
-    iconBg: "bg-[#39BDF8]/12 border-[#39BDF8]/30",
-    arrow: "text-[#39BDF8]/50",
+  ice: {
+    text: "text-[#7DD3FC]",
+    border: "border-[#7DD3FC]/25",
+    stepBg: "bg-[#050608]/75",
+    iconBg: "bg-[#7DD3FC]/12 border-[#7DD3FC]/30",
+    arrow: "text-[#7DD3FC]/55",
   },
 };
 
@@ -79,7 +79,7 @@ export default function Architecture() {
     <section id="architecture" className="relative py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#39BDF8]/25 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/25 to-transparent pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
@@ -95,7 +95,7 @@ export default function Architecture() {
           <h2 className="section-title mb-4">
             Systems I <span className="text-gradient-accent">Design</span>
           </h2>
-          <p className="font-body text-[#A5A2B5] max-w-2xl mx-auto">
+          <p className="font-body text-[#94A3B8] max-w-2xl mx-auto">
             A look at the AI architectures powering my projects — from RAG pipelines to
             multi-agent orchestration graphs.
           </p>
@@ -112,16 +112,15 @@ export default function Architecture() {
                     <div className={`text-[11px] font-mono ${c.text} uppercase tracking-widest mb-1`}>
                       {subtitle}
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#F5F4FA]">
+                    <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
                       {title}
                     </h3>
                   </div>
-                  <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#070711]/70 border border-[rgba(150,125,255,0.18)] text-[#A5A2B5]">
+                  <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#050608]/80 border border-[rgba(203,213,225,0.2)] text-[#CBD5E1]">
                     0{gi + 1}
                   </span>
                 </div>
 
-                {/* Steps with engineering flow connectors */}
                 <div className="space-y-1">
                   {steps.map(({ icon: Icon, label, desc }, si) => (
                     <div key={label}>
@@ -130,7 +129,7 @@ export default function Architecture() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: gi * 0.1 + si * 0.06 }}
-                        className={`group/node flex items-center gap-3 p-3 rounded-xl ${c.stepBg} border border-[rgba(150,125,255,0.12)] hover:border-[#8957FF]/45 transition-all duration-200`}
+                        className={`group/node flex items-center gap-3 p-3 rounded-xl ${c.stepBg} border border-[rgba(203,213,225,0.12)] hover:border-[#38BDF8]/45 transition-all duration-200`}
                       >
                         <div
                           className={`w-8 h-8 rounded-lg border ${c.iconBg} flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover/node:scale-110`}
@@ -138,10 +137,10 @@ export default function Architecture() {
                           <Icon size={14} className={c.text} />
                         </div>
                         <div className="min-w-0">
-                          <div className="font-display text-xs font-semibold text-[#F5F4FA]">
+                          <div className="font-display text-xs font-semibold text-[#F8FAFC]">
                             {label}
                           </div>
-                          <div className="font-body text-[11px] text-[#A5A2B5] truncate">
+                          <div className="font-body text-[11px] text-[#94A3B8] truncate">
                             {desc}
                           </div>
                         </div>
@@ -158,7 +157,7 @@ export default function Architecture() {
                 <div
                   className={`mt-5 pt-4 border-t ${c.border} flex items-center justify-between`}
                 >
-                  <span className="font-mono text-xs text-[#A5A2B5]/70">
+                  <span className="font-mono text-xs text-[#94A3B8]">
                     {steps.length} pipeline stages
                   </span>
                   <span className={`text-xs font-mono ${c.text}`}>
