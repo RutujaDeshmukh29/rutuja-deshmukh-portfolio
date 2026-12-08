@@ -4,11 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Rutuja Deshmukh | AI Engineer — Generative AI • RAG • Multi-Agent Systems",
   description:
-    "AI Engineer specializing in Generative AI, RAG pipelines, Multi-Agent Systems, LangGraph workflows, and intelligent AI applications. Building production-style AI systems.",
+    "AI Engineer pursuing B.E. in Artificial Intelligence & Data Science at MET Institute of Engineering, Bhujbal Knowledge City, Nashik (expected June 2029). Specializing in Generative AI, RAG pipelines, Multi-Agent Systems, and LangGraph workflows.",
   keywords: [
     "AI Engineer", "Generative AI", "RAG", "LangChain", "LangGraph",
     "Multi-Agent Systems", "Python", "FastAPI", "ChromaDB", "LLM Applications",
-    "Rutuja Deshmukh", "AI Portfolio",
+    "Rutuja Deshmukh", "AI Portfolio", "AI & Data Science", "MET Institute of Engineering",
   ],
   authors: [{ name: "Rutuja Deshmukh" }],
   openGraph: {

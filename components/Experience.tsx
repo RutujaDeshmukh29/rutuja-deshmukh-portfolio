@@ -44,13 +44,33 @@ const experience: ExperienceItem[] = [
   },
 ];
 
-const education = [
+interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  score?: string;
+  status?: string;
+  icon: typeof GraduationCap;
+  color: string;
+}
+
+const education: EducationItem[] = [
+  {
+    degree: "B.E. – Artificial Intelligence & Data Science",
+    institution: "MET Institute of Engineering, Bhujbal Knowledge City, Nashik",
+    period: "2026 – Jun 2029 (Expected)",
+    location: "Nashik, Maharashtra",
+    status: "Pursuing",
+    icon: GraduationCap,
+    color: "indigo",
+  },
   {
     degree: "Diploma – Artificial Intelligence & Machine Learning",
     institution: "K. K. Wagh Polytechnic",
-    period: "2023 – Jul 2026",
+    period: "2023 – 2026 (Completed)",
     location: "Nashik, Maharashtra",
-    score: "89.76% (Final Year)",
+    score: "89.76%",
     icon: GraduationCap,
     color: "purple",
   },
@@ -241,7 +261,7 @@ export default function Experience() {
                       <div className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg ${c.bg} border ${c.border}`}>
                         <Code2 size={14} className={c.text} />
                         <span className={`font-mono text-sm font-semibold ${c.text}`}>
-                          Score: {edu.score}
+                          {edu.score ? `Score: ${edu.score}` : `Status: ${edu.status}`}
                         </span>
                       </div>
                     </div>

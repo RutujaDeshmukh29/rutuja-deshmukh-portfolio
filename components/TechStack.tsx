@@ -2,41 +2,55 @@
 
 import { motion } from "framer-motion";
 
-const techGroups = [
+type SkillLevel = "Advanced" | "Intermediate" | "Foundational";
+
+interface TechItem {
+  name: string;
+  emoji: string;
+  level: SkillLevel;
+}
+
+const levelSegments: Record<SkillLevel, number> = {
+  Advanced: 3,
+  Intermediate: 2,
+  Foundational: 1,
+};
+
+const techGroups: { title: string; color: keyof typeof colorMap; items: TechItem[] }[] = [
   {
     title: "AI / ML Core",
     color: "indigo",
     items: [
-      { name: "LangChain", emoji: "🔗", level: 90 },
-      { name: "LangGraph", emoji: "🕸️", level: 85 },
-      { name: "RAG Pipelines", emoji: "🧠", level: 88 },
-      { name: "Prompt Engineering", emoji: "✨", level: 92 },
-      { name: "LLM Applications", emoji: "🤖", level: 87 },
-      { name: "Groq API", emoji: "⚡", level: 83 },
+      { name: "LangChain", emoji: "🔗", level: "Advanced" },
+      { name: "LangGraph", emoji: "🕸️", level: "Advanced" },
+      { name: "RAG Pipelines", emoji: "🧠", level: "Advanced" },
+      { name: "Prompt Engineering", emoji: "✨", level: "Advanced" },
+      { name: "LLM Applications", emoji: "🤖", level: "Advanced" },
+      { name: "Groq API", emoji: "⚡", level: "Intermediate" },
     ],
   },
   {
     title: "Backend & Frameworks",
     color: "purple",
     items: [
-      { name: "Python", emoji: "🐍", level: 92 },
-      { name: "FastAPI", emoji: "🚀", level: 85 },
-      { name: "Django", emoji: "🎸", level: 78 },
-      { name: "Streamlit", emoji: "📊", level: 88 },
-      { name: "Sentence Transformers", emoji: "🔢", level: 80 },
-      { name: "Hugging Face", emoji: "🤗", level: 75 },
+      { name: "Python", emoji: "🐍", level: "Advanced" },
+      { name: "FastAPI", emoji: "🚀", level: "Advanced" },
+      { name: "Django", emoji: "🎸", level: "Intermediate" },
+      { name: "Streamlit", emoji: "📊", level: "Advanced" },
+      { name: "Sentence Transformers", emoji: "🔢", level: "Intermediate" },
+      { name: "Hugging Face", emoji: "🤗", level: "Foundational" },
     ],
   },
   {
     title: "Frontend & Databases",
     color: "cyan",
     items: [
-      { name: "Next.js", emoji: "⬛", level: 80 },
-      { name: "React", emoji: "⚛️", level: 82 },
-      { name: "Tailwind CSS", emoji: "🎨", level: 85 },
-      { name: "ChromaDB", emoji: "🗄️", level: 88 },
-      { name: "PostgreSQL", emoji: "🐘", level: 75 },
-      { name: "Git / GitHub", emoji: "🐙", level: 90 },
+      { name: "Next.js", emoji: "⬛", level: "Intermediate" },
+      { name: "React", emoji: "⚛️", level: "Intermediate" },
+      { name: "Tailwind CSS", emoji: "🎨", level: "Advanced" },
+      { name: "ChromaDB", emoji: "🗄️", level: "Advanced" },
+      { name: "PostgreSQL", emoji: "🐘", level: "Foundational" },
+      { name: "Git / GitHub", emoji: "🐙", level: "Advanced" },
     ],
   },
 ];
@@ -96,7 +110,7 @@ export default function TechStack() {
         {/* Tech groups */}
         <div className="grid md:grid-cols-3 gap-6">
           {techGroups.map(({ title, color, items }, gi) => {
-            const c = colorMap[color as keyof typeof colorMap];
+            const c = colorMap[color];
             return (
               <motion.div
                 key={title}
@@ -112,38 +126,51 @@ export default function TechStack() {
                 </div>
 
                 {/* Items */}
-                <div className="space-y-4">
-                  {items.map(({ name, emoji, level }, ii) => (
-                    <motion.div
-                      key={name}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: gi * 0.15 + ii * 0.06 }}
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2">
-                          <span className="text-lg">{emoji}</span>
-                          <span className="font-body text-sm font-medium text-zinc-300">
+                <div className="space-y-3.5">
+                  {items.map(({ name, emoji, level }, ii) => {
+                    const activeSegments = levelSegments[level];
+                    return (
+                      <motion.div
+                        key={name}
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: gi * 0.15 + ii * 0.06 }}
+                        className="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="text-base">{emoji}</span>
+                          <span className="font-body text-sm font-medium text-zinc-200 truncate">
                             {name}
                           </span>
                         </div>
-                        <span className={`font-mono text-xs ${c.text}`}>{level}%</span>
-                      </div>
-                      <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ delay: gi * 0.15 + ii * 0.06 + 0.3, duration: 0.8, ease: "easeOut" }}
-                          className={`h-full rounded-full ${c.bar}`}
-                          style={{
-                            boxShadow: `0 0 8px ${c.glow}0.5)`,
-                          }}
-                        />
-                      </div>
-                    </motion.div>
-                  ))}
+
+                        <div className="flex items-center gap-2.5 flex-shrink-0 ml-2">
+                          <span className={`font-mono text-[11px] ${c.text}`}>
+                            {level}
+                          </span>
+                          <div
+                            className="flex items-center gap-1"
+                            aria-label={`${level} proficiency`}
+                          >
+                            {[1, 2, 3].map((step) => (
+                              <span
+                                key={step}
+                                className={`w-2.5 h-1.5 rounded-full transition-colors ${
+                                  step <= activeSegments ? c.bar : "bg-white/10"
+                                }`}
+                                style={
+                                  step <= activeSegments
+                                    ? { boxShadow: `0 0 6px ${c.glow}0.45)` }
+                                    : undefined
+                                }
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </motion.div>
             );

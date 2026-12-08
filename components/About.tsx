@@ -51,10 +51,16 @@ export default function About() {
             <span className="text-gradient">That Actually Work</span>
           </h2>
           <p className="font-body text-zinc-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            I&apos;m Rutuja — an aspiring AI Engineer from Nashik, India. Fresh from a
-            Diploma in AI & ML with{" "}
-            <span className="text-white font-medium">89.76%</span>, I specialize in
-            architecting intelligent systems that combine{" "}
+            I&apos;m Rutuja — an aspiring AI Engineer from Nashik, India. After
+            completing a 3-year Diploma in AI &amp; ML with{" "}
+            <span className="text-white font-medium">89.76%</span>, I am now
+            pursuing a{" "}
+            <span className="text-white font-medium">
+              B.E. in Artificial Intelligence &amp; Data Science
+            </span>{" "}
+            at MET Institute of Engineering, Bhujbal Knowledge City, Nashik
+            (expected June 2029). I specialize in architecting intelligent systems
+            that combine{" "}
             <span className="text-indigo-400 font-medium">RAG pipelines</span>,{" "}
             <span className="text-purple-400 font-medium">multi-agent orchestration</span>,
             and{" "}
