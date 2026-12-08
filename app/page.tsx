@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,22 +13,26 @@ import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ParticleBackground from "@/components/ui/ParticleBackground";
+import CursorSystem from "@/components/ui/CursorSystem";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-background overflow-x-hidden">
-      <ParticleBackground />
-      <Navbar />
-      <Hero />
-      <About />
-      <TechStack />
-      <Projects />
-      <Architecture />
-      <Experience />
-      <Certifications />
-      <Achievements />
-      <Contact />
-      <Footer />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="relative min-h-screen bg-[#070711] text-[#F5F4FA] overflow-x-hidden">
+        <CursorSystem />
+        <ParticleBackground />
+        <Navbar />
+        <Hero />
+        <About />
+        <TechStack />
+        <Projects />
+        <Architecture />
+        <Experience />
+        <Certifications />
+        <Achievements />
+        <Contact />
+        <Footer />
+      </main>
+    </MotionConfig>
   );
 }

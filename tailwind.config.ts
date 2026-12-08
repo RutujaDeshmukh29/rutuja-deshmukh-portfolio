@@ -10,36 +10,47 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Syne'", "sans-serif"],
-        body: ["'DM Sans'", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        display: ["var(--font-display)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        background: "#070711",
+        surface: "#0C0B19",
+        foreground: "#F5F4FA",
+        "text-secondary": "#A5A2B5",
+        violet: {
+          electric: "#8957FF",
+        },
+        indigo: {
+          soft: "#6555E8",
+        },
+        cyan: {
+          highlight: "#39BDF8",
+        },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "#0C0B19",
+          foreground: "#F5F4FA",
         },
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "#8957FF",
+          foreground: "#F5F4FA",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "#6555E8",
+          foreground: "#F5F4FA",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "#141229",
+          foreground: "#A5A2B5",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "#39BDF8",
+          foreground: "#070711",
         },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
+        border: "rgba(150, 125, 255, 0.18)",
+        input: "rgba(150, 125, 255, 0.16)",
+        ring: "#8957FF",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -47,44 +58,26 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
+          "50%": { transform: "translateY(-14px)" },
         },
         pulse_glow: {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.8" },
+          "0%, 100%": { opacity: "0.45" },
+          "50%": { opacity: "0.85" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
-        orbit: {
-          "0%": { transform: "rotate(0deg) translateX(120px) rotate(0deg)" },
-          "100%": { transform: "rotate(360deg) translateX(120px) rotate(-360deg)" },
-        },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
         float: "float 6s ease-in-out infinite",
-        float_slow: "float 8s ease-in-out infinite",
-        pulse_glow: "pulse_glow 3s ease-in-out infinite",
-        shimmer: "shimmer 2.5s linear infinite",
-        orbit: "orbit 12s linear infinite",
+        pulse_glow: "pulse_glow 3.5s ease-in-out infinite",
+        shimmer: "shimmer 3s linear infinite",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "grid-pattern":
-          "linear-gradient(rgba(99,102,241,0.1) 1px, transparent 1px), linear-gradient(to right, rgba(99,102,241,0.1) 1px, transparent 1px)",
       },
     },
   },

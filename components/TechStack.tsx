@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import TiltCard from "./ui/TiltCard";
 
 type SkillLevel = "Advanced" | "Intermediate" | "Foundational";
 
@@ -16,10 +17,22 @@ const levelSegments: Record<SkillLevel, number> = {
   Foundational: 1,
 };
 
-const techGroups: { title: string; color: keyof typeof colorMap; items: TechItem[] }[] = [
+const techGroups: {
+  title: string;
+  accent: "violet" | "indigo" | "cyan";
+  badgeClass: string;
+  textClass: string;
+  segmentClass: string;
+  segmentGlow: string;
+  items: TechItem[];
+}[] = [
   {
     title: "AI / ML Core",
-    color: "indigo",
+    accent: "violet",
+    badgeClass: "bg-[#8957FF]/12 border-[#8957FF]/30 text-[#A98BFF]",
+    textClass: "text-[#A98BFF]",
+    segmentClass: "bg-[#8957FF]",
+    segmentGlow: "0 0 8px rgba(137,87,255,0.65)",
     items: [
       { name: "LangChain", emoji: "🔗", level: "Advanced" },
       { name: "LangGraph", emoji: "🕸️", level: "Advanced" },
@@ -31,7 +44,11 @@ const techGroups: { title: string; color: keyof typeof colorMap; items: TechItem
   },
   {
     title: "Backend & Frameworks",
-    color: "purple",
+    accent: "indigo",
+    badgeClass: "bg-[#6555E8]/12 border-[#6555E8]/35 text-[#8E82FF]",
+    textClass: "text-[#8E82FF]",
+    segmentClass: "bg-[#6555E8]",
+    segmentGlow: "0 0 8px rgba(101,85,232,0.65)",
     items: [
       { name: "Python", emoji: "🐍", level: "Advanced" },
       { name: "FastAPI", emoji: "🚀", level: "Advanced" },
@@ -43,7 +60,11 @@ const techGroups: { title: string; color: keyof typeof colorMap; items: TechItem
   },
   {
     title: "Frontend & Databases",
-    color: "cyan",
+    accent: "cyan",
+    badgeClass: "bg-[#39BDF8]/10 border-[#39BDF8]/30 text-[#39BDF8]",
+    textClass: "text-[#39BDF8]",
+    segmentClass: "bg-[#39BDF8]",
+    segmentGlow: "0 0 8px rgba(57,189,248,0.6)",
     items: [
       { name: "Next.js", emoji: "⬛", level: "Intermediate" },
       { name: "React", emoji: "⚛️", level: "Intermediate" },
@@ -55,98 +76,79 @@ const techGroups: { title: string; color: keyof typeof colorMap; items: TechItem
   },
 ];
 
-const colorMap = {
-  indigo: {
-    bg: "bg-indigo-500/10",
-    border: "border-indigo-500/20",
-    text: "text-indigo-400",
-    bar: "bg-indigo-500",
-    glow: "rgba(99,102,241,",
-    badge: "bg-indigo-500/10 border-indigo-500/20 text-indigo-400",
-  },
-  purple: {
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/20",
-    text: "text-purple-400",
-    bar: "bg-purple-500",
-    glow: "rgba(168,85,247,",
-    badge: "bg-purple-500/10 border-purple-500/20 text-purple-400",
-  },
-  cyan: {
-    bg: "bg-cyan-500/10",
-    border: "border-cyan-500/20",
-    text: "text-cyan-400",
-    bar: "bg-cyan-500",
-    glow: "rgba(6,182,212,",
-    badge: "bg-cyan-500/10 border-cyan-500/20 text-cyan-400",
-  },
-};
+const extraTags = [
+  "SQL",
+  "VS Code",
+  "IoT",
+  "Android Studio",
+  "Raspberry Pi",
+  "Node.js",
+  "Semantic Search",
+  "Vector Embeddings",
+  "API Integration",
+  "Workflow Orchestration",
+];
 
 export default function TechStack() {
   return (
-    <section id="stack" className="relative py-32 overflow-hidden">
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-purple-600/5 blur-[100px] pointer-events-none" />
+    <section id="stack" className="relative py-24 sm:py-32 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#6555E8]/25 to-transparent pointer-events-none"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.65 }}
+          className="text-center mb-14"
         >
-          <p className="font-mono text-purple-400 text-sm tracking-widest uppercase mb-4">
-            Tech Stack
-          </p>
-          <h2 className="section-title text-white mb-4">
-            Tools I <span className="text-gradient">Build With</span>
+          <p className="section-eyebrow mb-3">Tech Stack</p>
+          <h2 className="section-title mb-4">
+            Tools I <span className="text-gradient-accent">Build With</span>
           </h2>
-          <p className="font-body text-zinc-400 max-w-2xl mx-auto">
+          <p className="font-body text-[#A5A2B5] max-w-2xl mx-auto">
             My AI engineering toolkit — from LLM orchestration to full-stack deployment.
           </p>
         </motion.div>
 
         {/* Tech groups */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {techGroups.map(({ title, color, items }, gi) => {
-            const c = colorMap[color];
-            return (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: gi * 0.15, duration: 0.6 }}
-                className="glass rounded-2xl p-6 glass-hover"
-              >
-                {/* Group title */}
-                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono font-medium mb-6 ${c.badge}`}>
+        <div className="grid md:grid-cols-3 gap-5">
+          {techGroups.map(
+            ({ title, accent, badgeClass, textClass, segmentClass, segmentGlow, items }, gi) => (
+              <TiltCard key={title} glowColor={accent} delay={gi * 0.1} className="p-6">
+                <div
+                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono font-medium mb-6 ${badgeClass}`}
+                >
                   {title}
                 </div>
 
-                {/* Items */}
-                <div className="space-y-3.5">
+                <div className="space-y-2.5">
                   {items.map(({ name, emoji, level }, ii) => {
                     const activeSegments = levelSegments[level];
                     return (
                       <motion.div
                         key={name}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -12 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: gi * 0.15 + ii * 0.06 }}
-                        className="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
+                        transition={{ delay: gi * 0.08 + ii * 0.04 }}
+                        className="group/item flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#070711]/55 border border-[rgba(150,125,255,0.12)] hover:border-[#8957FF]/40 hover:bg-[#8957FF]/[0.06] transition-all duration-200"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="text-base">{emoji}</span>
-                          <span className="font-body text-sm font-medium text-zinc-200 truncate">
+                          <span className="text-base transition-transform duration-200 group-hover/item:scale-110">
+                            {emoji}
+                          </span>
+                          <span className="font-body text-sm font-medium text-[#F5F4FA] truncate">
                             {name}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-2.5 flex-shrink-0 ml-2">
-                          <span className={`font-mono text-[11px] ${c.text}`}>
+                          <span className={`font-mono text-[11px] ${textClass}`}>
                             {level}
                           </span>
                           <div
@@ -156,12 +158,12 @@ export default function TechStack() {
                             {[1, 2, 3].map((step) => (
                               <span
                                 key={step}
-                                className={`w-2.5 h-1.5 rounded-full transition-colors ${
-                                  step <= activeSegments ? c.bar : "bg-white/10"
+                                className={`w-2.5 h-1.5 rounded-full transition-all duration-200 ${
+                                  step <= activeSegments ? segmentClass : "bg-white/10"
                                 }`}
                                 style={
                                   step <= activeSegments
-                                    ? { boxShadow: `0 0 6px ${c.glow}0.45)` }
+                                    ? { boxShadow: segmentGlow }
                                     : undefined
                                 }
                               />
@@ -172,27 +174,23 @@ export default function TechStack() {
                     );
                   })}
                 </div>
-              </motion.div>
-            );
-          })}
+              </TiltCard>
+            )
+          )}
         </div>
 
-        {/* Badge cloud */}
+        {/* Tag cloud */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="mt-12 flex flex-wrap justify-center gap-3"
+          transition={{ delay: 0.25, duration: 0.55 }}
+          className="mt-10 flex flex-wrap justify-center gap-2.5"
         >
-          {[
-            "SQL", "VS Code", "IoT", "Android Studio",
-            "Raspberry Pi", "Node.js", "Semantic Search", "Vector Embeddings",
-            "API Integration", "Workflow Orchestration",
-          ].map((tag) => (
+          {extraTags.map((tag) => (
             <span
               key={tag}
-              className="glass glass-hover px-4 py-1.5 rounded-full font-mono text-xs text-zinc-400 border border-white/5 cursor-default"
+              className="glass-surface px-4 py-1.5 rounded-full font-mono text-xs text-[#A5A2B5] hover:text-[#F5F4FA] hover:border-[#8957FF]/45 hover:shadow-[0_0_16px_-4px_rgba(137,87,255,0.4)] transition-all duration-200 cursor-default"
             >
               {tag}
             </span>

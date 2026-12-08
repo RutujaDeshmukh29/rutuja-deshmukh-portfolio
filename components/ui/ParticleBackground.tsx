@@ -8,97 +8,162 @@ interface Particle {
   vx: number;
   vy: number;
   radius: number;
-  opacity: number;
+  baseOpacity: number;
   color: string;
 }
 
+/**
+ * Minimal star-field & neural mesh background.
+ * Particles drift subtly and respond to cursor proximity on fine-pointer devices.
+ */
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isFinePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize);
 
-    const colors = [
-      "rgba(99,102,241,",
-      "rgba(168,85,247,",
-      "rgba(6,182,212,",
-      "rgba(129,140,248,",
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 32 : 68;
+
+    const palette = [
+      "rgba(137,87,255,",
+      "rgba(101,85,232,",
+      "rgba(57,189,248,",
+      "rgba(245,244,250,",
     ];
 
-    const particles: Particle[] = Array.from({ length: 80 }, () => ({
+    const particles: Particle[] = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 2 + 0.5,
-      opacity: Math.random() * 0.5 + 0.1,
-      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      radius: Math.random() * 1.5 + 0.5,
+      baseOpacity: Math.random() * 0.45 + 0.15,
+      color: palette[Math.floor(Math.random() * palette.length)],
     }));
 
-    let animId: number;
+    const cursor = { x: -9999, y: -9999 };
+    const onMove = (e: MouseEvent) => {
+      cursor.x = e.clientX;
+      cursor.y = e.clientY;
+    };
+    const onLeave = () => {
+      cursor.x = -9999;
+      cursor.y = -9999;
+    };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (isFinePointer && !reducedMotion) {
+      window.addEventListener("mousemove", onMove, { passive: true });
+      document.addEventListener("mouseleave", onLeave);
+    }
 
-      // Draw connections
+    let animId = 0;
+
+    const renderFrame = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle star-to-star & cursor-proximity tethers
       for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+        const p = particles[i];
 
-          if (dist < 140) {
+        const cdx = cursor.x - p.x;
+        const cdy = cursor.y - p.y;
+        const cDist = Math.hypot(cdx, cdy);
+
+        if (isFinePointer && !reducedMotion && cDist < 170) {
+          const proximity = 1 - cDist / 170;
+          // Gentle attraction toward cursor field
+          p.x += cdx * 0.0025 * proximity;
+          p.y += cdy * 0.0025 * proximity;
+
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(137, 87, 255, ${0.18 * proximity})`;
+          ctx.lineWidth = 0.7;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(cursor.x, cursor.y);
+          ctx.stroke();
+        }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(99,102,241,${0.06 * (1 - dist / 140)})`;
+            ctx.strokeStyle = `rgba(150, 125, 255, ${0.055 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
             ctx.stroke();
           }
         }
-      }
 
-      // Draw particles
-      particles.forEach((p) => {
+        const boost = isFinePointer && cDist < 160 ? (1 - cDist / 160) * 0.45 : 0;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${p.opacity})`;
+        ctx.arc(p.x, p.y, p.radius + boost * 0.9, 0, Math.PI * 2);
+        ctx.fillStyle = `${p.color}${Math.min(p.baseOpacity + boost, 0.9)})`;
         ctx.fill();
 
-        p.x += p.vx;
-        p.y += p.vy;
+        if (!reducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+        }
+      }
 
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-      });
-
-      animId = requestAnimationFrame(draw);
+      if (!reducedMotion && !document.hidden) {
+        animId = requestAnimationFrame(renderFrame);
+      }
     };
 
-    draw();
+    const onVisibility = () => {
+      if (!document.hidden && !reducedMotion) {
+        cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(renderFrame);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    renderFrame();
 
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.6 }}
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0 opacity-70"
     />
   );
 }
