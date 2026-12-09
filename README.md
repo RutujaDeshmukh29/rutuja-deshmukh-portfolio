@@ -363,6 +363,7 @@ Next.js 16 + TypeScript + Framer Motion portfolio with cursor-reactive UI.<br/><
 
 | 🏅 Achievement | 📝 Details |
 |---|---|
+| 🏅 **AI-Thon 2.0 (National Hackathon)** | Selected in **Top 100 teams out of 800+ teams** — presented **AdaptEd AI** |
 | 🥇 **Debate Competition 2026** | 1st Prize — MET Institute of Engineering |
 | 🏆 **IET Expo 2026** | Presented AgroBot at a national-level technical innovation exhibition |
 | 📄 **Research Publication** | IJARCCE — *AgroBot: AI-Powered Smart Robotic Lawn Mower* |

@@ -9,8 +9,21 @@ import {
   Award,
   ExternalLink,
   Sparkles,
+  Medal,
 } from "lucide-react";
 import TiltCard from "./ui/TiltCard";
+
+const featuredAchievement = {
+  icon: Medal,
+  title: "AI-Thon 2.0 — Top 100 Finalist",
+  subtitle: "National-Level Hackathon · 800+ Competing Teams",
+  desc: "Participated in AI-Thon 2.0, a national-level hackathon, where our team was selected among the Top 100 teams out of 800+ participating teams and presented AdaptEd AI.",
+  tag: "🏅 Top 100 / 800+ Teams",
+  color: "sky" as const,
+  link: "https://adaptive-ai-seven.vercel.app/",
+  linkLabel: "Explore AdaptEd AI",
+  accent: "from-[#F8FAFC] via-[#7DD3FC] to-[#38BDF8]",
+};
 
 const achievements = [
   {
@@ -117,6 +130,59 @@ export default function Achievements() {
             what I&apos;ve accomplished while building in AI.
           </p>
         </motion.div>
+
+        {/* Featured National Hackathon Card */}
+        {(() => {
+          const Icon = featuredAchievement.icon;
+          const c = colorMap[featuredAchievement.color];
+          return (
+            <TiltCard
+              glowColor={featuredAchievement.color}
+              tiltMax={2.5}
+              className="p-6 sm:p-7 mb-5 group border-[rgba(56,189,248,0.34)] shadow-[0_18px_48px_-20px_rgba(56,189,248,0.25)]"
+            >
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="flex items-start gap-4">
+                  <div
+                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${featuredAchievement.accent} flex items-center justify-center flex-shrink-0 shadow-[0_0_24px_-4px_rgba(56,189,248,0.55)] transition-transform duration-300 group-hover:scale-110`}
+                  >
+                    <Icon size={22} className="text-[#050608]" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                      <span
+                        className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${c.bg} ${c.border} ${c.text}`}
+                      >
+                        {featuredAchievement.tag}
+                      </span>
+                      <span className={`font-mono text-xs ${c.text}`}>
+                        {featuredAchievement.subtitle}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-[#F8FAFC] text-xl mb-1.5 leading-snug">
+                      {featuredAchievement.title}
+                    </h3>
+                    <p className="font-body text-sm text-[#94A3B8] leading-relaxed max-w-3xl">
+                      {featuredAchievement.desc}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-shrink-0">
+                  <a
+                    href={featuredAchievement.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 text-xs font-mono px-4 py-2 rounded-full border ${c.bg} ${c.border} ${c.text} hover:border-[#38BDF8]/60 transition-colors`}
+                  >
+                    {featuredAchievement.linkLabel}
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+            </TiltCard>
+          );
+        })()}
 
         {/* Achievements grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
