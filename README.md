@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050608,55:0c1e33,100:0ea5e9&height=200&section=header&text=Hey,%20I'm%20Rutuja!%20👋&fontSize=42&fontColor=F8FAFC&animation=twinkling&fontAlignY=38&desc=AI%20Engineer%20%7C%20B.E.%20AI%20%26%20Data%20Science%20%40%20MET%20Nashik&descSize=16&descColor=BAE6FD&descAlignY=61" width="100%" alt="Rutuja Deshmukh GitHub Profile Header"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050608,55:0c1e33,100:0ea5e9&height=200&section=header&text=Hey,%20I'm%20Rutuja!%20👋&fontSize=42&fontColor=F8FAFC&animation=twinkling&fontAlignY=38&desc=AI%20Engineer%20%7C%20B.E.%20AI%20and%20Data%20Science%20%40%20MET%20Nashik&descSize=16&descColor=BAE6FD&descAlignY=61" width="100%" alt="Rutuja Deshmukh GitHub Profile Header"/>
 
 <a href="https://github.com/RutujaDeshmukh29">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=780&lines=Building+practical+AI+systems+with+Python+%26+GenAI;Generative+AI+%C2%B7+RAG+%C2%B7+Multi-Agent+Systems;B.E.+AI+%26+Data+Science+%40+MET+Nashik+(Expected+2029);Learning+by+building%2C+debugging+%26+deploying+real+AI" alt="Typing animation" />
@@ -380,7 +380,7 @@ Next.js 16 + TypeScript + Framer Motion portfolio with cursor-reactive UI.<br/><
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=RutujaDeshmukh29&bg_color=050608&color=94A3B8&line=38BDF8&point=E2E8F0&area=true&hide_border=true&area_color=38BDF820" alt="Contribution Graph" width="100%"/>
+<img src="https://ghchart.rshah.org/0ea5e9/RutujaDeshmukh29" alt="Rutuja Deshmukh GitHub Contribution Chart" width="100%"/>
 
 </div>
 
